@@ -51,11 +51,18 @@ public class CorsConfig {
         return http
                 .cors(Customizer.withDefaults())
                 .csrf(csrf -> csrf.disable())
-                .authorizeHttpRequests(auth -> auth
+                /*.authorizeHttpRequests(auth -> auth
                         .requestMatchers(
-                                "/auth/**"
+                                "/auth/**",
+                                "/api/leads/**",
+                                "api/sources/**",
+                                "/api/**"
                         ).permitAll()
-                        .anyRequest().authenticated())
+                        .anyRequest().authenticated())*/
+                .authorizeHttpRequests(auth -> auth
+                        .anyRequest().permitAll()
+                )
+
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
